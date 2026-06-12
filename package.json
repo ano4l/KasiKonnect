@@ -1,0 +1,25 @@
+{
+  "name": "kasikonnect-supabase-vercel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vercel-hosted Supabase marketplace app for KasiKonnect.",
+  "scripts": {
+    "build": "node supabase-vercel/scripts/build.mjs",
+    "verify": "node supabase-vercel/scripts/verify.mjs",
+    "verify:strict-browser": "node supabase-vercel/scripts/verify.mjs --strict-browser",
+    "verify:go-live": "node supabase-vercel/scripts/verify-go-live.mjs",
+    "verify:live": "node supabase-vercel/scripts/verify-live.mjs",
+    "verify:vercel": "node supabase-vercel/scripts/verify-vercel.mjs",
+    "setup:supabase-dashboard": "node supabase-vercel/scripts/print-supabase-dashboard-setup.mjs",
+    "deploy:supabase": "powershell -ExecutionPolicy Bypass -File supabase-vercel/scripts/deploy-supabase.ps1",
+    "deploy:vercel": "powershell -ExecutionPolicy Bypass -File supabase-vercel/scripts/deploy-vercel.ps1"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.10.3",
+    "@supabase/supabase-js": "^2.107.0",
+    "lucide-static": "^1.17.0"
+  },
+  "devDependencies": {
+    "supabase": "^2.104.0"
+  }
+}

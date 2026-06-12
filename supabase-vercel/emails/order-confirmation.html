@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KasiKonnect Order Confirmation</title>
+</head>
+<body style="margin:0;background:#eef3f4;color:#070707;font-family:Arial,Helvetica,sans-serif;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#eef3f4;padding:28px 0;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="620" cellspacing="0" cellpadding="0" style="width:620px;max-width:calc(100% - 28px);background:#ffffff;border:1px solid #d9e0e3;border-radius:8px;overflow:hidden;">
+          <tr>
+            <td style="padding:28px;background:#070707;color:#ffffff;">
+              <div style="font-weight:800;font-style:italic;font-size:22px;">KasiKonnect</div>
+              <h1 style="margin:24px 0 0;font-size:38px;line-height:1;">Order confirmed</h1>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:28px;">
+              <p style="margin:0 0 16px;">Hi {{BUYER_NAME}}, your order {{ORDER_ID}} has been placed.</p>
+              <p style="margin:0 0 18px;color:#555;">Payment method: <strong>{{PAYMENT_METHOD}}</strong><br>Delivery method: <strong>{{DELIVERY_METHOD}}</strong><br>Payment reference: <strong>{{PAYMENT_REFERENCE}}</strong></p>
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;margin:20px 0;">
+                <tr>
+                  <td style="padding:12px;border-bottom:1px solid #d9e0e3;font-weight:800;">Items</td>
+                  <td align="right" style="padding:12px;border-bottom:1px solid #d9e0e3;font-weight:800;">Total</td>
+                </tr>
+                {{ORDER_ITEMS}}
+              </table>
+              <p style="margin:20px 0 0;font-size:22px;font-weight:800;">Total: {{ORDER_TOTAL}}</p>
+              <p style="margin:18px 0 0;color:#555;">Reply to the seller in KasiKonnect if pickup, delivery, or payment details need to change.</p>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

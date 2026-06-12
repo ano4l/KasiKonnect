@@ -1,0 +1,38 @@
+@startuml
+title KasiKonnect DFD Level 0
+left to right direction
+skinparam shadowing false
+skinparam roundcorner 18
+
+actor "Buyer" as Buyer
+actor "Seller" as Seller
+actor "Admin" as Admin
+
+circle "0.0\nKasiKonnect\nMarketplace System" as P0
+
+database "D1 Users" as D1
+database "D2 Listings" as D2
+database "D3 Offers" as D3
+database "D4 Conversations\nand Messages" as D4
+database "D5 Availability\nand Bookings" as D5
+database "D6 Disputes" as D6
+database "D7 Roles\nand Permissions" as D7
+
+Buyer --> P0 : Register/login\nSearch listings\nMake offers\nBook slots\nSend reports
+P0 --> Buyer : Listings\nOffer results\nBooking status\nMessages
+
+Seller --> P0 : Create listings\nSet slots\nRespond to offers\nSend messages
+P0 --> Seller : Offer notices\nBooking notices\nListing status
+
+Admin --> P0 : Moderation commands\nRole updates\nDispute decisions
+P0 --> Admin : Dashboard data\nManagement records
+
+P0 <--> D1 : User accounts
+P0 <--> D2 : Listings and images
+P0 <--> D3 : Offers
+P0 <--> D4 : Message threads
+P0 <--> D5 : Slots and bookings
+P0 <--> D6 : Reports
+P0 <--> D7 : Access rules
+@enduml
+

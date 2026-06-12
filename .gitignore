@@ -1,0 +1,14 @@
+node_modules/
+.vercel/
+.env
+.env.*
+!.env.example
+supabase-vercel/dist/
+supabase-vercel/supabase/.branches/
+supabase-vercel/supabase/.temp/
+supabase-vercel/supabase/.deploy-secrets.env
+
+.vercel
+*.log
+*.zip
+~$*

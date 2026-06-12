@@ -1,0 +1,26 @@
+@startuml
+title KasiKonnect Context Diagram
+left to right direction
+skinparam shadowing false
+skinparam roundcorner 18
+
+actor "Buyer" as Buyer
+actor "Seller" as Seller
+actor "Admin" as Admin
+actor "Supabase Auth" as Supabase
+
+rectangle "KasiKonnect C2C Marketplace" as System
+
+Buyer --> System : Registration data\nSearch/filter requests\nPrice offers\nSwap proposals\nBooking requests\nMessages\nReports
+System --> Buyer : Listing results\nOffer status\nBooking confirmations\nMessages\nNotifications
+
+Seller --> System : Listing data\nImages\nAvailability slots\nOffer responses\nMessages
+System --> Seller : Offer notifications\nBooking requests\nListing status\nMessages
+
+Admin --> System : User management\nListing moderation\nCategory updates\nRole assignments\nDispute resolutions
+System --> Admin : Dashboard statistics\nUser/listing records\nOffer/booking data\nDispute reports
+
+System --> Supabase : OAuth and magic-link requests
+Supabase --> System : Auth session and user profile
+@enduml
+

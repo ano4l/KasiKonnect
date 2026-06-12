@@ -1,0 +1,215 @@
+@startuml
+title KasiKonnect Enhanced Entity Relationship Diagram
+hide circle
+skinparam linetype ortho
+skinparam shadowing false
+
+entity "users" as users {
+  * id : INT <<PK>>
+  --
+  username : VARCHAR(50) <<UNIQUE>>
+  email : VARCHAR(255) <<UNIQUE>>
+  password_hash : VARCHAR(255)
+  full_name : VARCHAR(100)
+  phone : VARCHAR(20)
+  location_area : VARCHAR(100)
+  bio : TEXT
+  avatar : VARCHAR(255)
+  email_verified : BOOLEAN
+  phone_verified : BOOLEAN
+  status : ENUM(active, suspended)
+  created_at : DATETIME
+  updated_at : DATETIME
+}
+
+entity "roles" as roles {
+  * id : INT <<PK>>
+  --
+  name : VARCHAR(50) <<UNIQUE>>
+  description : VARCHAR(255)
+  created_at : DATETIME
+}
+
+entity "permissions" as permissions {
+  * id : INT <<PK>>
+  --
+  name : VARCHAR(100) <<UNIQUE>>
+  description : VARCHAR(255)
+  created_at : DATETIME
+}
+
+entity "user_roles" as user_roles {
+  * user_id : INT <<PK, FK>>
+  * role_id : INT <<PK, FK>>
+  --
+  assigned_at : DATETIME
+}
+
+entity "role_permissions" as role_permissions {
+  * role_id : INT <<PK, FK>>
+  * permission_id : INT <<PK, FK>>
+}
+
+entity "categories" as categories {
+  * id : INT <<PK>>
+  --
+  name : VARCHAR(100)
+  slug : VARCHAR(100) <<UNIQUE>>
+  description : VARCHAR(255)
+  parent_id : INT <<FK>>
+  created_at : DATETIME
+}
+
+entity "listings" as listings {
+  * id : INT <<PK>>
+  --
+  user_id : INT <<FK>>
+  category_id : INT <<FK>>
+  title : VARCHAR(200)
+  description : TEXT
+  listing_type : ENUM(SALE, SWAP, TIME_SERVICE)
+  item_condition : ENUM(new, used, good, fair)
+  price : DECIMAL(10,2)
+  swap_wanted_text : TEXT
+  service_duration_minutes : INT
+  service_price : DECIMAL(10,2)
+  location_area : VARCHAR(100)
+  status : ENUM(active, sold, swapped, closed, removed)
+  created_at : DATETIME
+  updated_at : DATETIME
+}
+
+entity "listing_images" as listing_images {
+  * id : INT <<PK>>
+  --
+  listing_id : INT <<FK>>
+  file_path : VARCHAR(255)
+  is_primary : BOOLEAN
+  sort_order : TINYINT
+  created_at : DATETIME
+}
+
+entity "offers" as offers {
+  * id : INT <<PK>>
+  --
+  listing_id : INT <<FK>>
+  buyer_id : INT <<FK>>
+  seller_id : INT <<FK>>
+  offer_type : ENUM(PRICE_OFFER, SWAP_OFFER)
+  offer_amount : DECIMAL(10,2)
+  swap_description : TEXT
+  message : TEXT
+  status : ENUM(PENDING, ACCEPTED, REJECTED, CANCELLED)
+  created_at : DATETIME
+  updated_at : DATETIME
+}
+
+entity "conversations" as conversations {
+  * id : INT <<PK>>
+  --
+  listing_id : INT <<FK>>
+  offer_id : INT <<FK>>
+  user1_id : INT <<FK>>
+  user2_id : INT <<FK>>
+  created_at : DATETIME
+  updated_at : DATETIME
+}
+
+entity "messages" as messages {
+  * id : INT <<PK>>
+  --
+  conversation_id : INT <<FK>>
+  sender_id : INT <<FK>>
+  body : TEXT
+  is_read : BOOLEAN
+  created_at : DATETIME
+}
+
+entity "service_availability" as service_availability {
+  * id : INT <<PK>>
+  --
+  listing_id : INT <<FK>>
+  available_date : DATE
+  start_time : TIME
+  end_time : TIME
+  is_booked : BOOLEAN
+  created_at : DATETIME
+}
+
+entity "bookings" as bookings {
+  * id : INT <<PK>>
+  --
+  availability_id : INT <<FK>>
+  listing_id : INT <<FK>>
+  buyer_id : INT <<FK>>
+  seller_id : INT <<FK>>
+  booking_date : DATE
+  start_time : TIME
+  end_time : TIME
+  duration_minutes : INT
+  total_price : DECIMAL(10,2)
+  status : ENUM(PENDING, CONFIRMED, COMPLETED, CANCELLED)
+  notes : TEXT
+  created_at : DATETIME
+  updated_at : DATETIME
+}
+
+entity "disputes" as disputes {
+  * id : INT <<PK>>
+  --
+  reporter_id : INT <<FK>>
+  reported_user_id : INT <<FK>>
+  listing_id : INT <<FK>>
+  booking_id : INT <<FK>>
+  offer_id : INT <<FK>>
+  dispute_type : ENUM(listing, user, transaction, booking)
+  subject : VARCHAR(200)
+  description : TEXT
+  status : ENUM(open, under_review, resolved, closed)
+  admin_notes : TEXT
+  resolved_by : INT <<FK>>
+  created_at : DATETIME
+  updated_at : DATETIME
+}
+
+users ||--o{ listings : creates
+users ||--o{ user_roles : assigned
+roles ||--o{ user_roles : contains
+roles ||--o{ role_permissions : grants
+permissions ||--o{ role_permissions : included
+
+categories ||--o{ categories : parent
+categories ||--o{ listings : classifies
+listings ||--o{ listing_images : has
+listings ||--o{ offers : receives
+users ||--o{ offers : buyer
+users ||--o{ offers : seller
+
+listings ||--o{ conversations : discussed_in
+offers ||--o{ conversations : linked_to
+users ||--o{ conversations : user1
+users ||--o{ conversations : user2
+conversations ||--o{ messages : contains
+users ||--o{ messages : sends
+
+listings ||--o{ service_availability : provides
+service_availability ||--o| bookings : reserved_by
+listings ||--o{ bookings : booked_for
+users ||--o{ bookings : buyer
+users ||--o{ bookings : seller
+
+users ||--o{ disputes : reporter
+users ||--o{ disputes : reported_user
+users ||--o{ disputes : resolver
+listings ||--o{ disputes : reported_listing
+bookings ||--o{ disputes : related_booking
+offers ||--o{ disputes : related_offer
+
+note right of listings
+  listing_type is the subtype discriminator:
+  SALE uses price and item_condition.
+  SWAP uses swap_wanted_text.
+  TIME_SERVICE uses duration and service_price.
+end note
+@enduml
+

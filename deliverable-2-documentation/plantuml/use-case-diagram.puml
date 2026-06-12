@@ -1,0 +1,96 @@
+@startuml
+title KasiKonnect Use Case Diagram
+left to right direction
+skinparam shadowing false
+skinparam roundcorner 18
+
+actor "Standard User" as User
+actor "Buyer" as Buyer
+actor "Seller" as Seller
+actor "Admin" as Admin
+actor "Moderator" as Moderator
+actor "Supabase Auth" as Supabase
+
+Buyer -|> User
+Seller -|> User
+Moderator -|> Admin
+
+rectangle "KasiKonnect C2C Marketplace" {
+  usecase "Register Account" as UC_Register
+  usecase "Sign In / Sign Out" as UC_Login
+  usecase "Sign In With Google" as UC_Google
+  usecase "Continue With Magic Link" as UC_Magic
+  usecase "Edit Profile" as UC_Profile
+  usecase "Browse and Search Listings" as UC_Browse
+  usecase "View Listing Detail" as UC_ViewListing
+  usecase "Create Listing" as UC_CreateListing
+  usecase "Upload Images" as UC_Upload
+  usecase "Create Barter Listing" as UC_Barter
+  usecase "Set Service Availability" as UC_Availability
+  usecase "Make Price Offer" as UC_PriceOffer
+  usecase "Propose Swap Offer" as UC_SwapOffer
+  usecase "Accept / Reject / Cancel Offer" as UC_OfferDecision
+  usecase "Send Message" as UC_Message
+  usecase "View Inbox" as UC_Inbox
+  usecase "Book Time Slot" as UC_Book
+  usecase "View Booking History" as UC_Bookings
+  usecase "Report Listing / User / Transaction" as UC_Report
+  usecase "View Dashboard Statistics" as UC_Dashboard
+  usecase "Manage Users" as UC_ManageUsers
+  usecase "Manage Listings" as UC_ManageListings
+  usecase "Manage Categories" as UC_ManageCategories
+  usecase "View Offers" as UC_ViewOffers
+  usecase "View Bookings" as UC_ViewBookings
+  usecase "Resolve Disputes" as UC_ResolveDisputes
+  usecase "Assign Roles" as UC_AssignRoles
+  usecase "Authenticate User" as UC_Authenticate
+}
+
+User --> UC_Register
+User --> UC_Login
+User --> UC_Google
+User --> UC_Magic
+User --> UC_Profile
+User --> UC_Browse
+User --> UC_ViewListing
+User --> UC_Message
+User --> UC_Inbox
+User --> UC_Report
+
+Buyer --> UC_PriceOffer
+Buyer --> UC_SwapOffer
+Buyer --> UC_Book
+Buyer --> UC_Bookings
+
+Seller --> UC_CreateListing
+Seller --> UC_Barter
+Seller --> UC_Availability
+Seller --> UC_OfferDecision
+Seller --> UC_Bookings
+
+Admin --> UC_Dashboard
+Admin --> UC_ManageUsers
+Admin --> UC_ManageListings
+Admin --> UC_ManageCategories
+Admin --> UC_ViewOffers
+Admin --> UC_ViewBookings
+Admin --> UC_ResolveDisputes
+Admin --> UC_AssignRoles
+
+Moderator --> UC_ManageListings
+Moderator --> UC_ViewOffers
+Moderator --> UC_ViewBookings
+Moderator --> UC_ResolveDisputes
+
+Supabase --> UC_Google
+Supabase --> UC_Magic
+
+UC_CreateListing ..> UC_Upload : <<include>>
+UC_Barter ..> UC_Upload : <<include>>
+UC_Availability ..> UC_CreateListing : <<extend>>
+UC_Book ..> UC_ViewListing : <<include>>
+UC_Login ..> UC_Authenticate : <<include>>
+UC_Google ..> UC_Authenticate : <<include>>
+UC_Magic ..> UC_Authenticate : <<include>>
+@enduml
+

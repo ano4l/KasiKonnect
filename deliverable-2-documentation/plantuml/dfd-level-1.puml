@@ -1,0 +1,64 @@
+@startuml
+title KasiKonnect DFD Level 1
+left to right direction
+skinparam shadowing false
+skinparam roundcorner 18
+
+actor "Buyer/Seller" as User
+actor "Admin" as Admin
+actor "Supabase Auth" as Supabase
+
+circle "1.0\nUser Management" as P1
+circle "2.0\nListing Management" as P2
+circle "3.0\nOffer Processing" as P3
+circle "4.0\nMessaging" as P4
+circle "5.0\nTimeBox Booking" as P5
+circle "6.0\nDispute Handling" as P6
+circle "7.0\nAdministration" as P7
+
+database "D1 Users" as D1
+database "D2 Listings\nand Images" as D2
+database "D3 Offers" as D3
+database "D4 Conversations\nand Messages" as D4
+database "D5 Availability\nand Bookings" as D5
+database "D6 Disputes" as D6
+database "D7 Roles\nand Permissions" as D7
+
+User --> P1 : Register, login,\nprofile updates
+P1 <--> Supabase : Google OAuth\nMagic link verification
+P1 <--> D1 : User records\nHashed credentials
+P1 <--> D7 : Role lookup
+P1 --> User : Session and profile
+
+User --> P2 : Create/edit listings\nUpload images\nSearch/filter
+P2 <--> D2 : Listing records\nImage paths
+P2 --> User : Listing feed\nListing detail
+
+User --> P3 : Price offer\nSwap proposal\nOffer decision
+P3 <--> D3 : Offer records\nStatus updates
+P3 <--> D2 : Sold/swapped status
+P3 --> User : Offer result
+
+User --> P4 : Send/read messages
+P4 <--> D4 : Conversations\nMessages
+P4 --> User : Message thread
+
+User --> P5 : Add slots\nBook slot\nUpdate booking
+P5 <--> D5 : Availability\nBookings
+P5 <--> D2 : Service listing
+P5 --> User : Booking status
+
+User --> P6 : Submit report
+P6 <--> D6 : Dispute record
+P6 --> User : Report status
+
+Admin --> P7 : Manage users\nListings\nCategories\nRoles\nDisputes
+P7 <--> D1 : User status
+P7 <--> D2 : Listing moderation
+P7 <--> D3 : Offer review
+P7 <--> D5 : Booking review
+P7 <--> D6 : Dispute resolution
+P7 <--> D7 : Role assignments
+P7 --> Admin : Dashboard statistics
+@enduml
+
